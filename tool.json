@@ -1,0 +1,46 @@
+{
+  "name": "NameMill",
+  "slug": "namemill",
+  "repo": "NameMill",
+  "version": "1.0.0",
+  "tagline": "Rename thousands of files in seconds. Preview every result, undo in one click.",
+  "description": "Portable bulk file renamer for Windows: find/replace, regex, numbering, case and extension rules, live preview of every name, one-click undo. No installer, no telemetry.",
+  "homepage": "",
+  "license": "MIT",
+  "platform": "Windows 10/11 x64",
+  "author": "Gbot9",
+  "topics": [
+    "bulk-rename",
+    "file-renamer",
+    "batch-rename",
+    "rename-files",
+    "windows",
+    "windows-11",
+    "cli",
+    "tkinter",
+    "portable",
+    "file-management"
+  ],
+  "keywords": [
+    "bulk rename utility",
+    "batch rename files windows",
+    "mass rename photos",
+    "regex renamer",
+    "rename files by date",
+    "powerrename alternative",
+    "portable file renamer",
+    "command line rename"
+  ],
+  "assets": {
+    "exe": "dist/NameMill.exe",
+    "zip": "dist/NameMill-1.0.0-win64.zip",
+    "sums": "dist/SHA256SUMS.txt",
+    "screenshot": "docs/screenshot.png"
+  },
+  "launch": {
+    "hn_title": "Show HN: NameMill - a 7 MB bulk renamer with live preview and one-click undo",
+    "reddit_subreddits": ["r/software", "r/Windows11", "r/DataHoarder", "r/photography"],
+    "product_hunt_tagline": "Rename thousands of files with a live preview and one-click undo",
+    "x_hook": "800 photos called IMG_4821.JPG. One rule, one preview, one undo button. NameMill - 7 MB, portable, no installer."
+  }
+}

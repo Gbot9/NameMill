@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NameMill — rename thousands of files with a live preview (Windows)</title>
+<meta name="description" content="Portable bulk file renamer for Windows. Find/replace, regex, numbering, case and extension rules with a live preview of every name and one-click undo. 7 MB, no installer.">
+<meta property="og:title" content="NameMill — bulk rename with a live preview and one-click undo">
+<meta property="og:description" content="Find/replace, regex, numbering, case, extensions. Preview every result before it happens. 7 MB portable exe.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Gbot9/NameMill/main/docs/screenshot.png">
+<style>
+  :root{--ink:#1c1917;--ink2:#292524;--paper:#faf9f7;--card:#fff;--muted:#78716c;
+        --accent:#b45309;--accent2:#f59e0b;--danger:#b91c1c;--radius:14px}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+  a{color:var(--accent)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(160deg,#1c1917 0%,#3f2a12 100%);color:#fff;padding:56px 0 44px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:56px;height:56px;border-radius:12px}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:18px 0 10px;letter-spacing:-.02em}
+  .lede{font-size:clamp(16px,2vw,19px);color:#e7d9c9;max-width:660px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;
+       padding:14px 22px;border-radius:10px}
+  .btn:hover{background:#92400e}
+  .btn.ghost{background:transparent;border:1px solid #6b5540;color:#f3e7d8}
+  .meta{margin-top:16px;font-size:13px;color:#bfae9a}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:38px 0}
+  .card{background:var(--card);border:1px solid #eee7df;border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  h2{font-size:24px;letter-spacing:-.01em;margin:36px 0 14px}
+  .shot{width:100%;border-radius:var(--radius);border:1px solid #e7ded4;box-shadow:0 18px 40px -22px rgba(28,25,23,.45)}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);
+        border:1px solid #eee7df;border-radius:var(--radius);overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #f2ece5}
+  th{background:#f4efe9;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#57534e}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  code,pre{font-family:"Cascadia Mono",Consolas,monospace;font-size:13px}
+  pre{background:#1c1917;color:#f3e7d8;padding:16px;border-radius:12px;overflow:auto}
+  .pill{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+  .warn{color:var(--danger);font-weight:600}
+  footer{color:var(--muted);font-size:13px;padding:40px 0 60px;border-top:1px solid #eee7df;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="icon.png" alt="NameMill icon">
+      <strong style="font-size:18px">NameMill</strong>
+      <span class="pill">v1.0.0</span>
+    </div>
+    <h1>800 photos called <code>IMG_4821.JPG</code>.<br>One rule. One preview. One undo.</h1>
+    <p class="lede">A 7 MB portable bulk renamer for Windows. Find/replace, regex, numbering, case,
+      extensions and file dates — with every resulting name shown before anything changes.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/Gbot9/NameMill/releases/latest">Download for Windows</a>
+      <a class="btn ghost" href="https://github.com/Gbot9/NameMill">View source (MIT)</a>
+    </div>
+    <p class="meta">Windows 10/11 x64 · 6.7 MB · unsigned (SHA256 in the release) · MIT</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <img class="shot" src="screenshot.png" alt="NameMill: rules on top, live preview of current and new filenames">
+
+  <div class="grid">
+    <div class="card">
+      <h3>The preview is the product</h3>
+      <p>Every row updates as you type. Collisions turn red, illegal names turn amber — before a
+         single file is touched.</p>
+    </div>
+    <div class="card">
+      <h3>Undo the whole batch</h3>
+      <p>Each apply writes an undo log first. One click (or <code>--cli undo</code>) puts every
+         name back.</p>
+    </div>
+    <div class="card">
+      <h3>Two-phase renames</h3>
+      <p>Swaps and case-only flips (<code>report.txt</code> → <code>REPORT.txt</code>) work because
+         files stage through a temp name.</p>
+    </div>
+    <div class="card">
+      <h3>Scriptable</h3>
+      <p><code>--cli rename</code> with <code>--json</code> plans, real exit codes, and the same
+         undo logs as the GUI.</p>
+    </div>
+  </div>
+
+  <h2>Measured</h2>
+  <table>
+    <thead><tr><th>Operation</th><th class="num">Volume</th><th class="num">Time</th><th class="num">Rate</th></tr></thead>
+    <tbody>
+      <tr><td>Plan / preview (no writes)</td><td class="num">2,000 files</td><td class="num">0.24 s</td><td class="num">0.12 ms/file</td></tr>
+      <tr><td>Apply (two-phase + undo log)</td><td class="num">2,000 files</td><td class="num">3.13 s</td><td class="num">639 files/s</td></tr>
+      <tr><td>Test suite</td><td class="num">10 tests</td><td class="num">~2 s</td><td class="num">10/10 pass</td></tr>
+    </tbody>
+  </table>
+  <p class="meta">i5-10210U · 24 GB RAM · NVMe SSD · Windows 10 19045 · default settings</p>
+
+  <h2>Three commands</h2>
+  <pre>NameMill.exe --cli rename "D:\Photos" --find IMG_ --replace holiday- --json plan.json
+NameMill.exe --cli rename "D:\Photos" --find IMG_ --replace holiday- --apply --yes
+NameMill.exe --cli undo</pre>
+
+  <p><span class="warn">Safety:</span> the second command is the only one that writes, it asks for
+     confirmation unless you pass <code>--yes</code>, it moves nothing outside the chosen folder,
+     and it writes an undo log first.</p>
+
+  <h2>What it doesn’t do</h2>
+  <div class="grid">
+    <div class="card"><h3>No folder renaming</h3><p>Files only, always in place. Nothing is moved or deleted.</p></div>
+    <div class="card"><h3>No EXIF parsing yet</h3><p>File date comes from the filesystem mtime. EXIF capture date is on the roadmap.</p></div>
+    <div class="card"><h3>No shell extension</h3><p>No installer, no context-menu hook — that is the point.</p></div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>NameMill is MIT-licensed, stdlib Python + tkinter, packaged with PyInstaller.
+     Source and releases: <a href="https://github.com/Gbot9/NameMill">github.com/Gbot9/NameMill</a>.</p>
+</footer>
+</body>
+</html>
