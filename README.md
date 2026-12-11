@@ -151,7 +151,7 @@ cameras and phones usually set correctly. EXIF date is on the roadmap.
 PowerToys (a 200 MB installer); BRU is powerful but famously dense. This is a 7 MB exe with one
 screen and an undo button.
 
-## Privacy
+**How are the screenshots made?**`n`n`docs/screenshot.png` is rendered straight from the running window with `PrintWindow` into an offscreen bitmap - it is never a screen capture, so it cannot contain anything but the app itself. Regenerate with `python assets\shot.py --exe --demo`; `tests/test_capture_safety.py` enforces that.`n`n## Privacy
 
 Local only, no telemetry, no update check.
 
