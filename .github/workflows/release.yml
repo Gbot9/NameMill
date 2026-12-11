@@ -62,9 +62,12 @@ jobs:
           $exe = "dist\NameMill.exe"
           if (-not (Test-Path $exe)) { throw "exe missing" }
           & $exe --version
-          & $exe --cli scan . --min-size 1MB --quiet | Out-Host
-          if ($LASTEXITCODE -ne 0) { throw "cli smoke test failed" }
-
+          $tmp = Join-Path $env:RUNNER_TEMP "smoke"
+          New-Item -ItemType Directory -Force $tmp | Out-Null
+          Set-Content (Join-Path $tmp "IMG_1.JPG") "x"
+          & $exe --cli rename $tmp --find IMG_ --replace holiday- --json (Join-Path $tmp "plan.json") --quiet | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw "cli plan failed" }
+          if (-not (Test-Path (Join-Path $tmp "IMG_1.JPG"))) { throw "dry run modified files" }
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
